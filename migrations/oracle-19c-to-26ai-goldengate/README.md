@@ -94,6 +94,8 @@ I retained the existing Oracle 19c Data Guard environment and used GoldenGate 26
 
 Completed in the lab. Sanitized parameter files and command output will be added after the next rerun.
 
+**Update, November 2026:** the original `EXT19C` / `REP26AI` pair stopped on November 14 and would not restart. I kept both groups and moved replication to a new Extract and Replicat, `EXTTEST` → `REPCUT`, which now also feeds a local SQL Server 2022 target. I haven't reconciled the SCN gap between the old and new capture, so I don't claim zero data loss for that switch. Details are in the [November 14–17 incident report](https://github.com/omoriwor-commits/oracle-db-platform-automation/blob/main/Oracle-Database-Platform-Automation/incident-reports/2026-11-14-17-goldengate-ext19c-rep26ai-startup-failure.md) and the [current runbook](https://github.com/omoriwor-commits/oracle-db-platform-automation/blob/main/GoldenGate/runbooks/oracle19c-dataguard-to-oracle26ai-and-sqlserver2022.md).
+
 ## Related
 
 - [Migration 2: Oracle 26ai on-premises to OCI](../oracle-26ai-to-oci-goldengate/README.md)
